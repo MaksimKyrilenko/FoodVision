@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Архитектура FoodVision</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: #fff;
+            padding: 30px;
+            width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 16pt;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+        .diagram {
+            border: 2px solid #000;
+            padding: 20px;
+            background: #fafafa;
+        }
+        .layer {
+            border: 1px solid #333;
+            margin-bottom: 15px;
+            background: #fff;
+        }
+        .layer:last-child { margin-bottom: 0; }
+        .layer-header {
+            background: #e0e0e0;
+            padding: 8px 15px;
+            border-bottom: 1px solid #333;
+            font-weight: bold;
+            font-size: 11pt;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .layer-number {
+            font-size: 10pt;
+            color: #555;
+        }
+        .layer-content {
+            padding: 12px 15px;
+        }
+        .components {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .component {
+            border: 1px solid #666;
+            padding: 6px 12px;
+            background: #f5f5f5;
+            font-size: 10pt;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+        .arrow {
+            text-align: center;
+            font-size: 16pt;
+            color: #333;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+        .desc {
+            text-align: center;
+            font-size: 9pt;
+            color: #666;
+            margin-top: 5px;
+        }
+        .footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 9pt;
+            border-top: 1px solid #999;
+            padding-top: 10px;
+        }
+        .tech-stack {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .tech-item {
+            background: #e8e8e8;
+            padding: 4px 10px;
+            border: 1px solid #999;
+            font-size: 9pt;
+        }
+    </style>
+</head>
+<body>
+    <h1>Рисунок 2.1 — Архитектура системы «FoodVision»</h1>
+    
+    <div class="diagram">
+        <!-- Presentation Layer -->
+        <div class="layer">
+            <div class="layer-header">
+                <span>Presentation Layer (Слой представления)</span>
+                <span class="layer-number">UI / View</span>
+            </div>
+            <div class="layer-content">
+                <div class="components">
+                    <div class="component">FeedFragment</div>
+                    <div class="component">SocialFeedFragment</div>
+                    <div class="component">ScanFragment</div>
+                    <div class="component">RecipesFragment</div>
+                    <div class="component">ProfileFragment</div>
+                </div>
+                <div class="desc">XML Layouts, Material Design 3, View Binding</div>
+            </div>
+        </div>
+
+        <div class="arrow">↓</div>
+        <div class="desc">StateFlow / SharedFlow</div>
+
+        <!-- ViewModel Layer -->
+        <div class="layer">
+            <div class="layer-header">
+                <span>ViewModel Layer (Слой бизнес-логики)</span>
+                <span class="layer-number">ViewModel</span>
+            </div>
+            <div class="layer-content">
+                <div class="components">
+                    <div class="component">AuthViewModel</div>
+                    <div class="component">FeedViewModel</div>
+                    <div class="component">FridgeViewModel</div>
+                    <div class="component">RecipeViewModel</div>
+                    <div class="component">MealPlanViewModel</div>
+                    <div class="component">ProfileViewModel</div>
+                </div>
+                <div class="desc">Управление состоянием, бизнес-логика, реактивные потоки</div>
+            </div>
+        </div>
+
+        <div class="arrow">↓</div>
+        <div class="desc">Repository Pattern</div>
+
+        <!-- Data Layer -->
+        <div class="layer">
+            <div class="layer-header">
+                <span>Data Layer (Слой данных)</span>
+                <span class="layer-number">Model / Repository</span>
+            </div>
+            <div class="layer-content">
+                <div class="components">
+                    <div class="component">FridgeRepository</div>
+                    <div class="component">RecipeRepository</div>
+                    <div class="component">PostRepository</div>
+                    <div class="component">GigaChatRepository</div>
+                    <div class="component">AuthRepository</div>
+                </div>
+                <div class="components" style="margin-top: 10px;">
+                    <div class="component" style="background: #d4e6f1;">Room Database (Local)</div>
+                    <div class="component" style="background: #d5f5e3;">Supabase (Remote)</div>
+                    <div class="component" style="background: #fadbd8;">ONNX Runtime</div>
+                    <div class="component" style="background: #fdebd0;">GigaChat API</div>
+                </div>
+                <div class="desc">Offline-first синхронизация, локальный инференс YOLOv8</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="tech-stack">
+            <span style="font-weight: bold;">Стек:</span>
+            <span class="tech-item">Kotlin</span>
+            <span class="tech-item">Android SDK</span>
+            <span class="tech-item">MVVM</span>
+            <span class="tech-item">Room</span>
+            <span class="tech-item">Supabase</span>
+            <span class="tech-item">ONNX</span>
+            <span class="tech-item">YOLOv8</span>
+        </div>
+        <div>Паттерн: MVVM (Model-View-ViewModel)</div>
+    </div>
+</body>
+</html>

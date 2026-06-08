@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    style="@style/FoodVision.Card"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="4dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Изображение продукта -->
+        <ImageView
+            android:id="@+id/ivFoodImage"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:scaleType="centerCrop"
+            android:background="@drawable/image_placeholder"
+            android:contentDescription="@string/selected_image_desc"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:src="@tools:sample/backgrounds/scenic" />
+
+        <!-- Название продукта -->
+        <TextView
+            android:id="@+id/tvFoodName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Яблоко"
+            style="@style/FoodVision.Text.Title"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintTop_toTopOf="@id/ivFoodImage"
+            app:layout_constraintStart_toEndOf="@id/ivFoodImage"
+            app:layout_constraintEnd_toStartOf="@id/tvConfidence"
+            tools:text="Яблоко" />
+
+        <!-- Дата и время -->
+        <TextView
+            android:id="@+id/tvDateTime"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="15 марта, 18:30"
+            style="@style/FoodVision.Text.Caption"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="4dp"
+            app:layout_constraintTop_toBottomOf="@id/tvFoodName"
+            app:layout_constraintStart_toEndOf="@id/ivFoodImage"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="15 марта, 18:30" />
+
+        <!-- Вероятность -->
+        <TextView
+            android:id="@+id/tvConfidence"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="95%"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/food_secondary"
+            android:background="@drawable/confidence_background"
+            android:padding="8dp"
+            app:layout_constraintTop_toTopOf="@id/ivFoodImage"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="95%" />
+
+        <!-- Индикатор точности -->
+        <View
+            android:id="@+id/viewAccuracyIndicator"
+            android:layout_width="4dp"
+            android:layout_height="0dp"
+            android:background="@color/food_secondary"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

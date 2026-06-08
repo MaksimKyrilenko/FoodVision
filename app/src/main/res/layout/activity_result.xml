@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/food_background"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="24dp"
+        tools:context=".ui.ResultActivity">
+
+        <!-- Карточка с изображением -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardImage"
+            android:layout_width="0dp"
+            android:layout_height="250dp"
+            android:layout_marginTop="16dp"
+            style="@style/FoodVision.Card"
+            app:cardCornerRadius="20dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <ImageView
+                android:id="@+id/ivResultImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:contentDescription="@string/analyzed_image_desc"
+                tools:src="@tools:sample/backgrounds/scenic" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Карточка с основным результатом -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMainResult"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            style="@style/FoodVision.Card"
+            app:layout_constraintTop_toBottomOf="@id/cardImage"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <!-- Заголовок результата -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/main_result_title"
+                    style="@style/FoodVision.Text.Title"
+                    android:drawableStart="@drawable/ic_result"
+                    android:drawablePadding="12dp"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Название продукта -->
+                <TextView
+                    android:id="@+id/tvFoodName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Яблоко"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/food_primary"
+                    android:layout_marginBottom="12dp"
+                    tools:text="Яблоко" />
+
+                <!-- Вероятность -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/confidence_label"
+                        style="@style/FoodVision.Text.Body" />
+
+                    <TextView
+                        android:id="@+id/tvConfidence"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="95%"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/food_secondary"
+                        android:layout_marginStart="8dp"
+                        tools:text="95%" />
+
+                </LinearLayout>
+
+                <!-- Прогресс-бар уверенности -->
+                <ProgressBar
+                    android:id="@+id/progressConfidence"
+                    style="@android:style/Widget.ProgressBar.Horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="12dp"
+                    android:progress="95"
+                    android:progressTint="@color/food_secondary"
+                    android:progressBackgroundTint="@color/gray_light" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Карточка с топ-3 результатами -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardTopResults"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            style="@style/FoodVision.Card"
+            app:layout_constraintTop_toBottomOf="@id/cardMainResult"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Заголовок -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/top_results_title"
+                    style="@style/FoodVision.Text.Title"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Результат 1 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:text="1"
+                        android:textStyle="bold"
+                        android:textColor="@color/white"
+                        android:background="@drawable/circle_primary"
+                        android:gravity="center"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvResult1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Яблоко"
+                        style="@style/FoodVision.Text.Body"
+                        android:layout_marginStart="12dp"
+                        tools:text="Яблоко" />
+
+                    <TextView
+                        android:id="@+id/tvConfidence1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="95%"
+                        android:textStyle="bold"
+                        android:textColor="@color/food_primary"
+                        tools:text="95%" />
+
+                </LinearLayout>
+
+                <!-- Результат 2 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:text="2"
+                        android:textStyle="bold"
+                        android:textColor="@color/white"
+                        android:background="@drawable/circle_secondary"
+                        android:gravity="center"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvResult2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Груша"
+                        style="@style/FoodVision.Text.Body"
+                        android:layout_marginStart="12dp"
+                        tools:text="Груша" />
+
+                    <TextView
+                        android:id="@+id/tvConfidence2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="3%"
+                        android:textStyle="bold"
+                        android:textColor="@color/gray_dark"
+                        tools:text="3%" />
+
+                </LinearLayout>
+
+                <!-- Результат 3 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:text="3"
+                        android:textStyle="bold"
+                        android:textColor="@color/white"
+                        android:background="@drawable/circle_tertiary"
+                        android:gravity="center"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvResult3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Персик"
+                        style="@style/FoodVision.Text.Body"
+                        android:layout_marginStart="12dp"
+                        tools:text="Персик" />
+
+                    <TextView
+                        android:id="@+id/tvConfidence3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="2%"
+                        android:textStyle="bold"
+                        android:textColor="@color/gray_dark"
+                        tools:text="2%" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Кнопки действий -->
+        <LinearLayout
+            android:id="@+id/layoutActions"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="24dp"
+            android:weightSum="2"
+            app:layout_constraintTop_toBottomOf="@id/cardTopResults"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Кнопка "Новый анализ" -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNewAnalysis"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="@string/btn_new_analysis"
+                android:drawableStart="@drawable/ic_refresh"
+                android:drawablePadding="8dp"
+                style="@style/FoodVision.Button.Secondary"
+                android:layout_marginEnd="8dp" />
+
+            <!-- Кнопка "Сохранить" -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSave"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="@string/btn_save"
+                android:drawableStart="@drawable/ic_save"
+                android:drawablePadding="8dp"
+                style="@style/FoodVision.Button.Primary"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+        <!-- Нижние кнопки навигации -->
+        <LinearLayout
+            android:id="@+id/layoutBottomNav"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="16dp"
+            android:weightSum="3"
+            app:layout_constraintTop_toBottomOf="@id/layoutActions"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Кнопка "История" -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHistory"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="@string/btn_history"
+                android:drawableTop="@drawable/ic_history"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:textColor="@color/food_primary"
+                android:layout_marginEnd="4dp" />
+
+            <!-- Кнопка "Главная" -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHome"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="@string/btn_home"
+                android:drawableTop="@drawable/ic_home"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:textColor="@color/food_primary"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp" />
+
+            <!-- Кнопка "О приложении" -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAbout"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="@string/btn_about"
+                android:drawableTop="@drawable/ic_info"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:textColor="@color/food_primary"
+                android:layout_marginStart="4dp" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>

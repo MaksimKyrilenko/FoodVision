@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:layout_marginBottom="20dp"
+    android:gravity="top"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- Кружок с номером -->
+    <TextView
+        android:id="@+id/tvStepNumber"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:background="@drawable/bg_step_number"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="2dp" />
+
+    <!-- Текст шага -->
+    <TextView
+        android:id="@+id/tvStepText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="#1C1208"
+        android:textSize="15sp"
+        android:lineSpacingExtra="6dp"
+        android:paddingBottom="4dp"
+        android:includeFontPadding="true" />
+
+</LinearLayout>

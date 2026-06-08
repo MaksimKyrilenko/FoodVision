@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Разрешения для работы с камерой и хранилищем -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" 
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".FoodVisionApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FoodVision">
+        
+        <!-- Splash Screen - стартовая активность -->
+        <activity
+            android:name=".ui.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.FoodVision.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        
+        <!-- Онбординг -->
+        <activity
+            android:name=".ui.auth.OnboardingActivity"
+            android:exported="false"
+            android:label="Онбординг" />
+        
+        <!-- Регистрация -->
+        <activity
+            android:name=".ui.auth.SignUpActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        
+        <!-- Вход -->
+        <activity
+            android:name=".ui.auth.SignInActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        
+        <!-- Настройка профиля -->
+        <activity
+            android:name=".ui.auth.ProfileSetupActivity"
+            android:exported="false"
+            android:label="Завершить профиль" />
+        
+        <!-- Настройка диеты -->
+        <activity
+            android:name=".ui.auth.DietSetupActivity"
+            android:exported="false"
+            android:label="Настройки питания" />
+        
+        <!-- Главная активность -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false"
+            android:label="@string/app_name" />
+        
+        <!-- Главный контейнер с навигацией -->
+        <activity
+            android:name=".ui.MainContainerActivity"
+            android:exported="false"
+            android:label="@string/app_name" />
+            
+        <!-- Экран результата -->
+        <activity
+            android:name=".ui.ResultActivity"
+            android:exported="false"
+            android:label="@string/result_screen_title"
+            android:parentActivityName=".ui.MainActivity" />
+            
+        <!-- Экран истории -->
+        <activity
+            android:name=".ui.HistoryActivity"
+            android:exported="false"
+            android:label="@string/history_screen_title"
+            android:parentActivityName=".ui.MainActivity" />
+            
+        <!-- Экран о приложении -->
+        <activity
+            android:name=".ui.AboutActivity"
+            android:exported="false"
+            android:label="@string/about_screen_title"
+            android:parentActivityName=".ui.MainActivity" />
+            
+        <!-- Экран детекции объектов -->
+        <activity
+            android:name=".ui.DetectionActivity"
+            android:exported="false"
+            android:label="Детекция объектов"
+            android:parentActivityName=".ui.MainActivity" />
+        
+        <!-- Холодильник -->
+        <activity
+            android:name=".ui.fridge.FridgeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar"
+            android:label="Холодильник"
+            android:parentActivityName=".ui.MainActivity" />
+        
+        <!-- Настройки -->
+        <activity
+            android:name=".ui.settings.SettingsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar"
+            android:label="Настройки" />
+        
+        <!-- Редактирование профиля -->
+        <activity
+            android:name=".ui.profile.EditProfileActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar"
+            android:label="Редактировать профиль" />
+        
+        <!-- Просмотр профиля пользователя -->
+        <activity
+            android:name=".ui.profile.UserProfileActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar"
+            android:label="Профиль" />
+        
+        <!-- Добавление через детекцию -->
+        <activity
+            android:name=".ui.fridge.AddByDetectionActivity"
+            android:exported="false"
+            android:label="Добавить через детекцию" />
+        
+        <!-- Добавление через штрихкод -->
+        <activity
+            android:name=".ui.fridge.AddByBarcodeActivity"
+            android:exported="false"
+            android:label="Добавить через штрихкод" />
+        
+        <!-- Сканирование штрихкода -->
+        <activity
+            android:name=".ui.scan.BarcodeScanActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar"
+            android:screenOrientation="portrait"
+            android:label="Сканирование штрихкода" />
+        
+        <!-- Генерация рецептов -->
+        <activity
+            android:name=".ui.recipe.GenerateRecipeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar"
+            android:label="Генерация рецепта" />
+
+        <!-- План питания на неделю -->
+        <activity
+            android:name=".ui.mealplan.MealPlanActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar"
+            android:label="План питания" />
+        
+        <activity
+            android:name=".ui.recipe.GeneratingActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar" />
+        
+        <activity
+            android:name=".ui.recipe.RecipeResultActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar"
+            android:label="Рецепт" />
+        
+        <!-- Создание своего рецепта -->
+        <activity
+            android:name=".ui.recipe.CreateRecipeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar"
+            android:label="Создать рецепт" />
+        
+        <!-- Создание поста -->
+        <activity
+            android:name=".ui.post.CreatePostActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar"
+            android:label="Создать пост" />
+        
+        <!-- Выбор рецепта для поста -->
+        <activity
+            android:name=".ui.post.SelectRecipeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FoodVision.NoActionBar"
+            android:label="Выбрать рецепт" />
+        
+        <!-- FileProvider для работы с камерой -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+            
+    </application>
+
+</manifest>

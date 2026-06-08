@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Архитектура системы «FoodVision»</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 span {
+            color: #e94560;
+        }
+
+        .architecture {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            position: relative;
+        }
+
+        .layer {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .layer:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .layer-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid;
+        }
+
+        .layer-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 20px;
+        }
+
+        .layer-title {
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        .layer-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        /* Presentation Layer */
+        .presentation .layer-header {
+            border-color: #00d4aa;
+        }
+
+        .presentation .layer-icon {
+            background: linear-gradient(135deg, #00d4aa, #00a884);
+        }
+
+        /* ViewModel Layer */
+        .viewmodel .layer-header {
+            border-color: #e94560;
+        }
+
+        .viewmodel .layer-icon {
+            background: linear-gradient(135deg, #e94560, #c73e54);
+        }
+
+        /* Data Layer */
+        .data .layer-header {
+            border-color: #4facfe;
+        }
+
+        .data .layer-icon {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .components {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .component {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+        }
+
+        .component:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(5px);
+        }
+
+        .presentation .component {
+            border-left-color: #00d4aa;
+        }
+
+        .viewmodel .component {
+            border-left-color: #e94560;
+        }
+
+        .data .component {
+            border-left-color: #4facfe;
+        }
+
+        .component-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .component-desc {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+
+        .arrow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 40px;
+            position: relative;
+        }
+
+        .arrow-line {
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #e94560, #4facfe);
+            position: relative;
+        }
+
+        .arrow-head {
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 12px solid #4facfe;
+        }
+
+        .data-flow {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .data-flow-text {
+            font-size: 0.75rem;
+            opacity: 0.6;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            letter-spacing: 3px;
+        }
+
+        .tech-stack {
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tech-stack h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #e94560;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .layer {
+                padding: 20px;
+            }
+
+            .components {
+                grid-template-columns: 1fr;
+            }
+
+            .data-flow {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Архитектура системы <span>FoodVision</span></h1>
+        
+        <div class="architecture">
+            <!-- Presentation Layer -->
+            <div class="layer presentation">
+                <div class="layer-header">
+                    <div class="layer-icon">🖥️</div>
+                    <div>
+                        <div class="layer-title">Presentation Layer</div>
+                        <div class="layer-subtitle">Слой представления — пользовательский интерфейс</div>
+                    </div>
+                </div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-name">FeedFragment</div>
+                        <div class="component-desc">Лента рецептов и рекомендации</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">SocialFeedFragment</div>
+                        <div class="component-desc">Социальная лента и посты</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">ScanFragment</div>
+                        <div class="component-desc">Сканирование продуктов камерой</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">RecipesFragment</div>
+                        <div class="component-desc">Управление рецептами</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">ProfileFragment</div>
+                        <div class="component-desc">Профиль пользователя</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">MainContainerActivity</div>
+                        <div class="component-desc">Главный контейнер с навигацией</div>
+                    </div>
+                </div>
+                <div class="data-flow">
+                    <div class="data-flow-text">UI ОБНОВЛЕНИЕ</div>
+                </div>
+            </div>
+
+            <div class="arrow">
+                <div class="arrow-line">
+                    <div class="arrow-head"></div>
+                </div>
+            </div>
+
+            <!-- ViewModel Layer -->
+            <div class="layer viewmodel">
+                <div class="layer-header">
+                    <div class="layer-icon">⚙️</div>
+                    <div>
+                        <div class="layer-title">ViewModel Layer</div>
+                        <div class="layer-subtitle">Слой бизнес-логики — управление состоянием</div>
+                    </div>
+                </div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-name">AuthViewModel</div>
+                        <div class="component-desc">Аутентификация и авторизация</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">FeedViewModel</div>
+                        <div class="component-desc">Логика ленты рецептов</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">FridgeViewModel</div>
+                        <div class="component-desc">Управление холодильником</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">RecipeViewModel</div>
+                        <div class="component-desc">Генерация рецептов через GigaChat API</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">MealPlanViewModel</div>
+                        <div class="component-desc">Планирование питания</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">ProfileViewModel</div>
+                        <div class="component-desc">Управление профилем</div>
+                    </div>
+                </div>
+                <div class="data-flow">
+                    <div class="data-flow-text">STATEFLOW / SHAREDFLOW</div>
+                </div>
+            </div>
+
+            <div class="arrow">
+                <div class="arrow-line">
+                    <div class="arrow-head"></div>
+                </div>
+            </div>
+
+            <!-- Data Layer -->
+            <div class="layer data">
+                <div class="layer-header">
+                    <div class="layer-icon">🗄️</div>
+                    <div>
+                        <div class="layer-title">Data Layer</div>
+                        <div class="layer-subtitle">Слой данных — репозитории и базы данных</div>
+                    </div>
+                </div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-name">FridgeRepository</div>
+                        <div class="component-desc">Управление продуктами (Room + Supabase)</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">RecipeRepository</div>
+                        <div class="component-desc">Работа с рецептами</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">PostRepository</div>
+                        <div class="component-desc">Социальные функции</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">GigaChatRepository</div>
+                        <div class="component-desc">Интеграция с языковой моделью</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">AuthRepository</div>
+                        <div class="component-desc">Аутентификация Supabase Auth</div>
+                    </div>
+                    <div class="component">
+                        <div class="component-name">ONNX Runtime</div>
+                        <div class="component-desc">Локальный инференс модели YOLOv8</div>
+                    </div>
+                </div>
+                <div class="data-flow">
+                    <div class="data-flow-text">OFFLINE-FIRST</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-stack">
+            <h2>Технологический стек</h2>
+            <div class="tech-grid">
+                <div class="tech-item">Kotlin</div>
+                <div class="tech-item">Android SDK</div>
+                <div class="tech-item">MVVM</div>
+                <div class="tech-item">Room Database</div>
+                <div class="tech-item">Supabase</div>
+                <div class="tech-item">ONNX Runtime</div>
+                <div class="tech-item">YOLOv8</div>
+                <div class="tech-item">GigaChat API</div>
+                <div class="tech-item">CameraX</div>
+                <div class="tech-item">Glide</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

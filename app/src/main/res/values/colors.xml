@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Accent -->
+    <color name="primary_accent">#F47C2B</color>
+    <color name="primary_accent_light">#F89D5C</color>
+    <color name="primary_accent_dark">#D96B1F</color>
+    
+    <!-- Light Theme -->
+    <color name="light_background">#FAFAF8</color>
+    <color name="light_surface">#FFFFFF</color>
+    <color name="light_text_primary">#1C1208</color>
+    <color name="light_text_secondary">#9B8E82</color>
+    <color name="light_divider">#E8E3DC</color>
+    <color name="light_card">#FFFFFF</color>
+    
+    <!-- Dark Theme -->
+    <color name="dark_background">#1A1612</color>
+    <color name="dark_surface">#242018</color>
+    <color name="dark_card">#2C2418</color>
+    <color name="dark_text_primary">#F5EFE6</color>
+    <color name="dark_text_secondary">#9B8E82</color>
+    <color name="dark_divider">#3E3935</color>
+    
+    <!-- Semantic Colors -->
+    <color name="success">#4CAF50</color>
+    <color name="success_light">#81C784</color>
+    <color name="success_green">#4CAF50</color>
+    <color name="warning">#FFC107</color>
+    <color name="warning_light">#FFD54F</color>
+    <color name="warning_orange">#FF9800</color>
+    <color name="error">#E53935</color>
+    <color name="error_light">#EF5350</color>
+    
+    <!-- Neutral Grays -->
+    <color name="gray_50">#F9F8F7</color>
+    <color name="gray_100">#F3F1EF</color>
+    <color name="gray_200">#E8E3DC</color>
+    <color name="gray_300">#D9D1C8</color>
+    <color name="gray_400">#C4B8AD</color>
+    <color name="gray_500">#9B8E82</color>
+    <color name="gray_600">#7A6F66</color>
+    <color name="gray_700">#5A5450</color>
+    <color name="gray_800">#3E3935</color>
+    <color name="gray_900">#1A1612</color>
+    
+    <!-- Overlay -->
+    <color name="overlay_dark">#00000033</color>
+    <color name="overlay_light">#FFFFFF33</color>
+    
+    <!-- Aliases for compatibility -->
+    <color name="primary">@color/primary_accent</color>
+    <color name="primary_light">@color/primary_accent_light</color>
+    <color name="secondary">@color/success</color>
+    <color name="accent">@color/primary_accent</color>
+    <color name="accent_orange">#F47C2B</color>
+    <color name="background">@color/light_background</color>
+    <color name="surface">@color/light_surface</color>
+    <color name="surface_variant">@color/gray_100</color>
+    <color name="text_primary">@color/light_text_primary</color>
+    <color name="text_secondary">@color/light_text_secondary</color>
+    <color name="divider">@color/light_divider</color>
+    <color name="chip_background">#FFFFFF</color>
+    
+    <!-- Old color names (for backward compatibility) -->
+    <color name="food_primary">#FF6B35</color>
+    <color name="food_primary_variant">#E55A2B</color>
+    <color name="food_secondary">#4CAF50</color>
+    <color name="food_accent">#FFC107</color>
+    <color name="food_background">#F8F9FA</color>
+    <color name="food_surface">#FFFFFF</color>
+    <color name="food_error">#F44336</color>
+    <color name="gradient_start">#FF6B35</color>
+    <color name="gradient_end">#F7931E</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray_light">#F5F5F5</color>
+    <color name="gray_medium">#9E9E9E</color>
+    <color name="gray_dark">#424242</color>
+    <color name="transparent">#00000000</color>
+</resources>

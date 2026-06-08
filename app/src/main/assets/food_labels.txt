@@ -1,0 +1,10 @@
+potato
+cucumber
+tomato
+carrot
+apple
+banana
+orange
+bread
+cheese
+egg

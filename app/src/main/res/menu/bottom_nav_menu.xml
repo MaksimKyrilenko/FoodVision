@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_feed"
+        android:icon="@drawable/ic_home"
+        android:title="Лента" />
+    <item
+        android:id="@+id/nav_search"
+        android:icon="@drawable/ic_people"
+        android:title="Сообщество" />
+    <item
+        android:id="@+id/nav_scan"
+        android:icon="@drawable/ic_camera"
+        android:title="Сканировать" />
+    <item
+        android:id="@+id/nav_recipes"
+        android:icon="@drawable/ic_book"
+        android:title="Рецепты" />
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/ic_person"
+        android:title="Профиль" />
+</menu>

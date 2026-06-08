@@ -1,0 +1,60 @@
+<resources>
+    <!-- App Names -->
+    <string name="app_name">FoodVision</string>
+    <string name="app_name_full">FoodVision</string>
+    <string name="app_subtitle">Распознавание пищевых продуктов</string>
+    <string name="app_version">Версия 1.0</string>
+    <string name="app_logo">Логотип приложения</string>
+
+    <!-- Main Screen -->
+    <string name="main_title">Определение продукта</string>
+    <string name="main_subtitle">Сделайте фото или выберите изображение для анализа</string>
+    <string name="btn_take_photo">Сделать фото</string>
+    <string name="btn_pick_image">Галерея</string>
+    <string name="btn_classify">Распознать</string>
+    <string name="add_photo_hint">Добавьте изображение продукта</string>
+    <string name="add_photo_desc">Добавить фото</string>
+    <string name="selected_image_desc">Выбранное изображение продукта</string>
+
+    <!-- Result Screen -->
+    <string name="result_screen_title">Результат анализа</string>
+    <string name="main_result_title">Результат распознавания</string>
+    <string name="confidence_label">Уверенность:</string>
+    <string name="top_results_title">Топ-3 результата</string>
+    <string name="analyzed_image_desc">Анализируемое изображение</string>
+    <string name="btn_new_analysis">Новый анализ</string>
+    <string name="btn_save">Сохранить</string>
+
+    <!-- Navigation -->
+    <string name="btn_history">История</string>
+    <string name="btn_home">Главная</string>
+    <string name="btn_about">О приложении</string>
+
+    <!-- Messages -->
+    <string name="hint_select_image">Выберите изображение для анализа</string>
+    <string name="hint_processing">Обработка...</string>
+    <string name="hint_downloading_model">Скачивание модели...</string>
+    <string name="hint_model_ready">Модель готова к работе</string>
+    <string name="result_title">Результат</string>
+
+    <!-- Errors -->
+    <string name="error_no_image">Сначала выберите изображение</string>
+    <string name="error_camera_permission">Необходимо разрешение на использование камеры</string>
+    <string name="error_load_image">Ошибка загрузки изображения</string>
+
+    <!-- History Screen -->
+    <string name="history_screen_title">История анализов</string>
+    <string name="history_empty">История пуста</string>
+    <string name="history_empty_desc">Здесь будут отображаться ваши предыдущие анализы</string>
+
+    <!-- About Screen -->
+    <string name="about_screen_title">О приложении</string>
+    <string name="about_app_description">FoodVision - это современное приложение для автоматического распознавания пищевых продуктов с использованием искусственного интеллекта.</string>
+    <string name="about_developer">Разработчик</string>
+    <string name="about_version">Версия приложения</string>
+    <string name="about_features_title">Возможности</string>
+    <string name="about_feature_1">• Распознавание более 30 видов продуктов</string>
+    <string name="about_feature_2">• Высокая точность определения</string>
+    <string name="about_feature_3">• Современный интерфейс Material Design 3</string>
+    <string name="about_feature_4">• История анализов</string>
+</resources>
